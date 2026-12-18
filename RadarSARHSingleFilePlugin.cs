@@ -5,7 +5,7 @@ using BepInEx.Bootstrap;
 using BepInEx.Configuration;
 using UnityEngine;
 
-[BepInPlugin("aaa.local.nuclearoption.radarsarhloader", "SAMs for Aircraft SARH", "0.3.1")]
+[BepInPlugin("aaa.local.nuclearoption.radarsarhloader", "SAMs for Aircraft SARH", "0.3.3")]
 [BepInProcess("NuclearOption.exe")]
 [DefaultExecutionOrder(20000)]
 public sealed class RadarSARHSingleFilePlugin : BaseUnityPlugin

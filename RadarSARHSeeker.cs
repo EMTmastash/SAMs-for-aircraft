@@ -2,6 +2,10 @@ using System;
 using System.Threading;
 using System.Reflection;
 using UnityEngine;
+// Keep the serialized assembly identity at 0.0.0.0. These are the Windows release details.
+[assembly: AssemblyFileVersion("0.3.3")]
+[assembly: AssemblyInformationalVersion("0.3.3")]
+
 public class RadarSARHSeeker : MissileSeeker
 {
 	public override void Initialize(Unit target, GlobalPosition aimpoint)
@@ -84,7 +88,7 @@ public class RadarSARHSeeker : MissileSeeker
 		}
 		if (!this.missile.EngineOn() && this.missile.IsArmed() && (this.missile.LosingGround() || this.missile.MissedTarget() || this.missile.speed < this.selfDestructAtSpeed))
 		{
-			this.missile.Detonate(this.missile.rb.velocity, false, false);
+			this.missile.Detonate(this.missile.rb.linearVelocity, false, false);
 		}
 	}
 	private void SARHSeeker_OnJam(Unit.JamEventArgs e)
@@ -248,7 +252,7 @@ public class RadarSARHSeeker : MissileSeeker
 				{
 					this.missile.SetProxyFuse(part, this.targetUnit.rb);
 				}
-				this.knownVelPrev = this.targetUnit.rb != null ? this.targetUnit.rb.velocity : Vector3.zero;
+				this.knownVelPrev = this.targetUnit.rb != null ? this.targetUnit.rb.linearVelocity : Vector3.zero;
 				this.AcquireLock();
 				return;
 			}
@@ -277,13 +281,13 @@ public class RadarSARHSeeker : MissileSeeker
 			this.missile.NetworkseekerMode = Missile.SeekerMode.activeLock;
 		}
 		this.knownPos = this.targetTransform.GlobalPosition();
-		this.knownVel = ((this.targetUnit.rb != null) ? this.targetUnit.rb.velocity : Vector3.zero);
+		this.knownVel = ((this.targetUnit.rb != null) ? this.targetUnit.rb.linearVelocity : Vector3.zero);
 		this.knownAccel = (this.knownVel - this.knownVelPrev) / Time.fixedDeltaTime;
 		this.knownVelPrev = this.knownVel;
 	}
 	private void SendTargetInfo()
 	{
-		Vector3 vector = ((this.missile.timeSinceSpawn < 3f) ? (this.missile.transform.forward * this.topSpeed) : this.missile.rb.velocity);
+		Vector3 vector = ((this.missile.timeSinceSpawn < 3f) ? (this.missile.transform.forward * this.topSpeed) : this.missile.rb.linearVelocity);
 		Vector3 vector2 = (this.missile.IsArmed() ? TargetCalc.GetLeadVectorWithAccel(this.knownPos, this.missile.GlobalPosition(), this.knownVel, vector, this.knownAccel, 10f) : Vector3.zero);
 		GlobalPosition globalPosition = this.knownPos + vector2;
 		globalPosition.y = Mathf.Max(globalPosition.y, 0f);
@@ -326,7 +330,7 @@ public class RadarSARHSeeker : MissileSeeker
 			}
 			if (this.targetUnit == null && this.missile.IsArmed())
 			{
-				this.missile.Detonate(this.missile.rb.velocity, false, false);
+				this.missile.Detonate(this.missile.rb.linearVelocity, false, false);
 			}
 		}
 		this.SendTargetInfo();

@@ -180,7 +180,7 @@ internal sealed class SarhMissileTrackHud
             if (font != null) Label.font = font;
             if (material != null) Label.fontSharedMaterial = material;
             Label.alignment = TextAlignmentOptions.Center;
-            Label.enableWordWrapping = false;
+            Label.textWrappingMode = TextWrappingModes.NoWrap;
             Label.overflowMode = TextOverflowModes.Overflow;
             Label.richText = false;
             Label.raycastTarget = false;
