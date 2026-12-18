@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using System.Reflection;
 using UnityEngine;
-// Keep the serialized assembly identity at 0.0.0.0. These are the Windows release details.
+
 [assembly: AssemblyFileVersion("0.3.3")]
 [assembly: AssemblyInformationalVersion("0.3.3")]
 
